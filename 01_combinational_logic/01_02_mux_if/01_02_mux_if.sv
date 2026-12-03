@@ -2,18 +2,16 @@
 // Example
 //----------------------------------------------------------------------------
 
-module mux_2_1
-(
-  input        [3:0] d0, d1,
-  input              sel,
-  output logic [3:0] y
+module mux_2_1 (
+    input        [3:0] d0,
+    d1,
+    input              sel,
+    output logic [3:0] y
 );
 
   always_comb
-    if (sel)
-      y = d1;
-    else
-      y = d0;
+    if (sel) y = d1;
+    else y = d0;
 
 endmodule
 
@@ -21,11 +19,13 @@ endmodule
 // Task
 //----------------------------------------------------------------------------
 
-module mux_4_1
-(
-  input        [3:0] d0, d1, d2, d3,
-  input        [1:0] sel,
-  output logic [3:0] y
+module mux_4_1 (
+    input        [3:0] d0,
+    d1,
+    d2,
+    d3,
+    input        [1:0] sel,
+    output logic [3:0] y
 );
 
   // Task:
@@ -34,14 +34,11 @@ module mux_4_1
   always_comb begin
     if (sel == 2'b00) begin
       y = d0;
-    end
-    else if (sel == 2'b01) begin
+    end else if (sel == 2'b01) begin
       y = d1;
-    end
-    else if (sel == 2'b10) begin
+    end else if (sel == 2'b10) begin
       y = d2;
-    end
-    else begin
+    end else begin
       y = d3;
     end
   end
